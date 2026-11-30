@@ -49,6 +49,8 @@ class BookInventory:
 #print(item2.is_low_stock())
 
 def read_batch_file(filepath):
+    with open(filepath) as file:
+        return file.read().splitlines()
     """
     Read the batch file at `filepath` and return a list of its lines
     (strings), unchanged. Deciding whether a line is usable happens in
@@ -61,6 +63,39 @@ def read_batch_file(filepath):
 
 
 def validate_line(line):
+    """This setup and helps clean every line splitting them up from each comma and trims extra spaces"""
+    fields = []
+    for part in line.split(","):
+        fields.append(part.strip())
+    action_input = fields[0].upper()
+
+    #"""This checks all add line by checking it holds 4 fields to be added and ensures what quantity is equal to"""
+    if action_input == "ADD":
+        if len(fields) != 4:
+            return None
+        try:
+            quantity = int(fields[2])
+        except ValueError:
+            return None
+        return (action_input, fields[1], quantity, fields[3])
+
+    #"""This checks all remove line by checking it holding 3 fields so it can be verified"""
+    elif action_input == "REMOVE":
+        if len(fields) != 3:
+            return None
+        try:
+            quantity = int(fields[2])
+        except ValueError:
+            return None
+        return(action_input, fields[1], quantity)
+
+    #"""This checks all search line by checking it holding 2 fields so it can be verified"""
+    elif action_input == "SEARCH":
+        if len(fields) != 2 or not fields[1]:
+            return None
+        return (action_input, fields[1])
+
+    return None
     """TODO: write your own docstring. What makes an ADD, REMOVE, or
     SEARCH line valid? What do you return for a valid line, and what for
     an invalid one?"""
@@ -101,7 +136,11 @@ def print_summary(items):
 
 
 # TODO: point this at the data file for the scenario you chose.
-lines = read_batch_file("data/____________.txt")
+lines = read_batch_file("../data/bookstore_transactions.txt")
+
+for line_number, line in enumerate(lines[26:31], start=1):
+    result = validate_line(line)
+    print(f"Line {line_number}: {result}")
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
