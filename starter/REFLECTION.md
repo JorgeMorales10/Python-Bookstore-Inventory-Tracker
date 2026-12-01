@@ -33,9 +33,9 @@
 > `data/SOURCE.md` for the full list of edge-case types. You need at
 > least 3 different types.
 
-1. _TODO_
-2. _TODO_
-3. _TODO_
+1. _On line 177 and 179 shows 'ADD' with a quantity that isn't a number showing "ADD, Little Women, five, Classic" and another being N/A, my code skips the line and continues on with the rest of the others._
+2. _On line 309 it shows "ADDD" for the command where it is misspelled and my cade skips the line ignoring it._
+3. _On line 359 it shows multiple fields than usual where it makes my code skip it._
 
 ## Function scope
 

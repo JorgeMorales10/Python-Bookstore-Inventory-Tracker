@@ -106,8 +106,42 @@ def validate_line(line):
     pass
 
 
-def process_transactions(lines):
-    """TODO: write your own docstring."""
+def process_transactions(lines):    
+    """Validating and applying a list of batch transaction lines to an inventory dictionary, skipping invalid lines with a
+    message and returning an updated inventory."""
+    inventory = {}
+    for line_num, line in enumerate(lines, start=1):
+        result = validate_line(line)
+        if result is None:
+            print(f"Skipping line {line_num}: not enough for '{book_title}'")
+            continue
+
+        command = result[0]
+        if command == "ADD":
+            _, book_title, quantity, genre = result
+            if book_title in inventory:
+                inventory[book_title].quantity += quantity
+            else:
+                inventory[book_title] = BookInventory(command, book_title, quantity, genre)
+            continue
+
+        elif command == "REMOVE":
+            _, book_title, quantity = result
+            if book_title not in inventory:
+                print(f"{book_title}: {line_num}, needs restock")
+            elif inventory[book_title].quantity < quantity:
+                True, print(f"skipping line {line_num}: not enough for '{book_title}'")
+            else:
+                inventory[book_title].quantity -= quantity
+
+        elif command == "SEARCH":
+            _, book_title = result
+            if book_title in inventory:
+                print(f"{book_title}, {inventory[book_title].quantity}, {inventory[book_title].genre}")
+            else:
+                print(f"{book_title} is not found in the inventory")
+
+    return inventory
     # TODO: implement. Loop over the lines, apply each valid one to your
     # collection of items, and print a specific message for each line
     # you skip. Return the collection at the end. The full inventory
@@ -116,7 +150,12 @@ def process_transactions(lines):
 
 
 def find_item(items, name):
-    """TODO: write your own docstring."""
+    """Search items for a book matching names, ignoring case and extra whitespace.
+    Return the matching BookInventory if found, if not it will return None. """
+    for item in items.values():
+        if item.book_title.strip().lower() == name.strip().lower():
+            return item
+    return None
     # TODO: implement
     pass
 
@@ -138,9 +177,9 @@ def print_summary(items):
 # TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("../data/bookstore_transactions.txt")
 
-for line_number, line in enumerate(lines[26:31], start=1):
-    result = validate_line(line)
-    print(f"Line {line_number}: {result}")
+#for line_number, line in enumerate(lines[26:31], start=1):
+#    result = validate_line(line)
+#    print(f"Line {line_number}: {result}")
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
