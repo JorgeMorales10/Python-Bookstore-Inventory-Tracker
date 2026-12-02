@@ -44,7 +44,7 @@
 > variable with the same name somewhere else in the script? What would
 > break if every variable were visible everywhere?
 
-_TODO_
+_The reason a variable created inside one function doesn't change a variable with the same name somewhere else in the script because it gets defined in a different way to be used for that specific function and wouldn't get interrupted when trying to be used. If a variable were visible everywhere then it would lead to collision with other works and could bring an unknown affect to it and wouldn't be possible to fix._
 
 ## Search complexity: linear scan vs. dict lookup
 
@@ -56,7 +56,7 @@ _TODO_
 > `find_item`'s runtime if the inventory grows from about 25 items to
 > 10,000.
 
-_TODO_
+_The data structure that holds my items is a dictionary that is key to using key variables labeling with its own keys helping it discover each lines quickly. The way 'find_item' look an item by name is by looking for the exact key variable its asking by 'items.values()' which doesn't scan through a whole list, which makes it a O(1) average. Even if grows about 25 items to 10,000 it will keep the same pace while print_summary will scan through every item on the list making it an O(n)._
 
 ## AI-assisted edge-case discovery
 
@@ -68,7 +68,7 @@ _TODO_
 > suggestions before trusting them? Name a specific check, not "I'd be
 > careful."
 
-_TODO_
+_The prompt I would give AI assistant is to double check my validate_line to see if it can explain any missing factors that can cause an error to the function I created. I would ask it give me at least 3 different examples that my function would miss and not be able to notice the error. I would double check the AI assistant by creating a test field with my function before trying any new code to double check it and if it would be necessary through the scenario._
 
 ## One real AI prompt, checked
 
@@ -89,11 +89,44 @@ _TODO_
 > Didn't use AI? Write the prompt you would have used, label it "not
 > sent", and run the same check on your own code instead.
 
-```text
-(paste your prompt here)
+```def validate_line(line):
+    """This setup and helps clean every line splitting them up from each comma and trims extra spaces.
+    This checks all ADD, REMOVE, and SEARCH through fields helping it read what is needed for each."""
+    fields = []
+    for part in line.split(","):
+        fields.append(part.strip())
+    action_input = fields[0].upper()
+
+    if action_input == "ADD":
+        if len(fields) != 4:
+            return None
+        try:
+            quantity = int(fields[2])
+        except ValueError:
+            return None
+        return (action_input, fields[1], quantity, fields[3])
+
+    elif action_input == "REMOVE":
+        if len(fields) != 3:
+            return None
+        try:
+            quantity = int(fields[2])
+        exce
+        pt ValueError:
+            return None
+        return(action_input, fields[1], quantity)
+
+    elif action_input == "SEARCH":
+        if len(fields) != 2 or not fields[1]:
+            return None
+        return (action_input, fields[1])
+
+    return None
+
+this is my function, what are some errors that would pass through it and wouldn't be caught by it
 ```
 
-- **Technique:** _TODO_
-- **What came back:** _TODO_
+- **Technique:** _When asking AI assistant for help I notice that it used context to view what _
+- **What came back:** _1.Negative or zero quantities(<=0), 2. Blank book tiles or Blank genres(""), 3. Book tiles containing comma, 4. Non-String Input("None" or an Integer passed instead of a str)_
 - **How I checked it:** _TODO_
 - **What the check showed:** _TODO_
