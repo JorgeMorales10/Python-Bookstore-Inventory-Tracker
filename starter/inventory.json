@@ -1,0 +1,127 @@
+[
+  {
+    "book_title": "Pride and Prejudice",
+    "quantity": 59,
+    "genre": "Romance"
+  },
+  {
+    "book_title": "Frankenstein",
+    "quantity": 60,
+    "genre": "Gothic"
+  },
+  {
+    "book_title": "Dracula",
+    "quantity": 52,
+    "genre": "Gothic"
+  },
+  {
+    "book_title": "Moby-Dick",
+    "quantity": 87,
+    "genre": "Adventure"
+  },
+  {
+    "book_title": "The Time Machine",
+    "quantity": 88,
+    "genre": "Science Fiction"
+  },
+  {
+    "book_title": "Alice's Adventures in Wonderland",
+    "quantity": 78,
+    "genre": "Fantasy"
+  },
+  {
+    "book_title": "A Tale of Two Cities",
+    "quantity": 75,
+    "genre": "Classic"
+  },
+  {
+    "book_title": "Little Women",
+    "quantity": 19,
+    "genre": "Classic"
+  },
+  {
+    "book_title": "The Adventures of Sherlock Holmes",
+    "quantity": 140,
+    "genre": "Mystery"
+  },
+  {
+    "book_title": "War and Peace",
+    "quantity": 0,
+    "genre": "Classic"
+  },
+  {
+    "book_title": "The Odyssey",
+    "quantity": 101,
+    "genre": "Classic"
+  },
+  {
+    "book_title": "Great Expectations",
+    "quantity": 35,
+    "genre": "Classic"
+  },
+  {
+    "book_title": "Jane Eyre",
+    "quantity": 73,
+    "genre": "Romance"
+  },
+  {
+    "book_title": "The War of the Worlds",
+    "quantity": 94,
+    "genre": "Science Fiction"
+  },
+  {
+    "book_title": "Wuthering Heights",
+    "quantity": 97,
+    "genre": "Gothic"
+  },
+  {
+    "book_title": "Anna Karenina",
+    "quantity": 121,
+    "genre": "Classic"
+  },
+  {
+    "book_title": "The Picture of Dorian Gray",
+    "quantity": 19,
+    "genre": "Gothic"
+  },
+  {
+    "book_title": "Treasure Island",
+    "quantity": 56,
+    "genre": "Adventure"
+  },
+  {
+    "book_title": "Emma",
+    "quantity": 45,
+    "genre": "Romance"
+  },
+  {
+    "book_title": "The Adventures of Tom Sawyer",
+    "quantity": 53,
+    "genre": "Adventure"
+  },
+  {
+    "book_title": "Middlemarch",
+    "quantity": 60,
+    "genre": "Classic"
+  },
+  {
+    "book_title": "Dubliners",
+    "quantity": 61,
+    "genre": "Classic"
+  },
+  {
+    "book_title": "The Turn of the Screw",
+    "quantity": 81,
+    "genre": "Gothic"
+  },
+  {
+    "book_title": "Twenty Thousand Leagues Under the Sea",
+    "quantity": 12,
+    "genre": "Science Fiction"
+  },
+  {
+    "book_title": "Heart of Darkness",
+    "quantity": 83,
+    "genre": "Classic"
+  }
+]

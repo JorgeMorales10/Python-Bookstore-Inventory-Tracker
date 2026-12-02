@@ -14,12 +14,6 @@ import json
 
 class BookInventory:
     """This is describing the class of Book Inventory which collects the books title, quantity, and the genre"""
-    """
-    TODO: rename this class to something that fits your scenario, and
-    write a real docstring. What does one of these represent? At minimum
-    you'll need a name and a quantity. Add what your stakeholder asked
-    for, not more and not less.
-    """
 
     def __init__(self, action_input, book_title, quantity, genre):
         """This is defining the attributes of BookInventory showing what is necessary for validating a book"""
@@ -27,49 +21,27 @@ class BookInventory:
         self.book_title = book_title
         self.quantity = quantity
         self.genre = genre
-        # TODO: add your own parameters (self, plus each attribute you're
-        # tracking) and store each one as self.whatever = whatever.
-        pass
 
     def is_low_stock(self):
         """Defining what is low in stock and to know which attributes will help define it"""
-        if self.quantity <= 9:
+        if self.quantity <= 20:
             return True, "We are running low and need restocking."
         else:
             return False, "We are good and no need for restocking."
-        """TODO: write your own docstring."""
-        # TODO: return True or False. Your stakeholder didn't say what
-        # "low" means, so decide, and write down the assumption in
-        # REFLECTION.md's "Assumptions" section.
-        pass
-
-#item1 = BookInventory("Hunger games", 50 , "Action")
-#item2 = BookInventory("Maze Runner", 7, "Action")
-#print(item1.is_low_stock())
-#print(item2.is_low_stock())
 
 def read_batch_file(filepath):
+    """It opens a text file at the given path and returns a clean list of its lines strings."""
     with open(filepath) as file:
         return file.read().splitlines()
-    """
-    Read the batch file at `filepath` and return a list of its lines
-    (strings), unchanged. Deciding whether a line is usable happens in
-    validate_line(), not here. Use this docstring as the model for the
-    ones you write below: what the function does, what it takes, and what
-    it returns.
-    """
-    # TODO: implement
-    pass
-
 
 def validate_line(line):
-    """This setup and helps clean every line splitting them up from each comma and trims extra spaces"""
+    """This setup and helps clean every line splitting them up from each comma and trims extra spaces.
+    This checks all ADD, REMOVE, and SEARCH through fields helping it read what is needed for each."""
     fields = []
     for part in line.split(","):
         fields.append(part.strip())
     action_input = fields[0].upper()
 
-    #"""This checks all add line by checking it holds 4 fields to be added and ensures what quantity is equal to"""
     if action_input == "ADD":
         if len(fields) != 4:
             return None
@@ -79,7 +51,6 @@ def validate_line(line):
             return None
         return (action_input, fields[1], quantity, fields[3])
 
-    #"""This checks all remove line by checking it holding 3 fields so it can be verified"""
     elif action_input == "REMOVE":
         if len(fields) != 3:
             return None
@@ -89,22 +60,12 @@ def validate_line(line):
             return None
         return(action_input, fields[1], quantity)
 
-    #"""This checks all search line by checking it holding 2 fields so it can be verified"""
     elif action_input == "SEARCH":
         if len(fields) != 2 or not fields[1]:
             return None
         return (action_input, fields[1])
 
     return None
-    """TODO: write your own docstring. What makes an ADD, REMOVE, or
-    SEARCH line valid? What do you return for a valid line, and what for
-    an invalid one?"""
-    # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). Wrap int(quantity) in a
-    # try/except ValueError. That asks Python "did this work?" instead
-    # of trying to predict every way it could fail.
-    pass
-
 
 def process_transactions(lines):    
     """Validating and applying a list of batch transaction lines to an inventory dictionary, skipping invalid lines with a
@@ -142,12 +103,6 @@ def process_transactions(lines):
                 print(f"{book_title} is not found in the inventory")
 
     return inventory
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
-    pass
-
 
 def find_item(items, name):
     """Search items for a book matching names, ignoring case and extra whitespace.
@@ -156,30 +111,38 @@ def find_item(items, name):
         if item.book_title.strip().lower() == name.strip().lower():
             return item
     return None
-    # TODO: implement
-    pass
-
 
 def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
-    # TODO: implement
-    pass
-
+    """Serialize inventory items to a formatted JSON file at filepath"""
+    serialized_items = [
+        {
+        "book_title": item.book_title,
+        "quantity": item.quantity,
+        "genre": item.genre
+        }
+        for item in items.values()
+    ]
+    with open(filepath, "w", encoding="utf-8") as file:
+        json.dump(serialized_items, file, indent=2)
 
 def print_summary(items):
-    """TODO: write your own docstring."""
-    # TODO: implement. This one only prints, so it doesn't need to return
-    # anything.
-    pass
+    """This will print every item and will separate low-stock list grouped by category."""
+    print("\n--- Inventory Summary ---")
+    if not items:
+        print("Inventory is empty")
+        return
+    for item in items.values():
+        print(f"- {item.book_title}: {item.quantity}, {item.genre}")
 
+    low_stock_items = [item for item in items.values() if item.is_low_stock()[0]]
+    print("\n--- Low In Stock---")
+    if not low_stock_items:
+        print("No low-stock items.")
+    else:
+        for stock in low_stock_items:
+            print(f"- {stock.book_title}: {stock.quantity} left ({stock.genre})")
 
-# TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("../data/bookstore_transactions.txt")
-
-#for line_number, line in enumerate(lines[26:31], start=1):
-#    result = validate_line(line)
-#    print(f"Line {line_number}: {result}")
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
