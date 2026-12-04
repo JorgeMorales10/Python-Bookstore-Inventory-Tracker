@@ -1,118 +1,38 @@
-# Programming Fundamentals Project: Inventory Tracker
+# Bookstore Inventory Tracker
+ This is a Python command-tool that is meant to help track a Bookstore Inventory.
 
-**Replace this README before submitting your final project with:**
+## Business Scenario
+Maya is the Bookstore owner trying to create a system to check her inventory when she is running low of books, needing to search up the amount of books that are in stock specifying on each its own amount, and seeing if a certain book title is in stock.
 
-- **Title and one-line summary:** what you built and for whom.
-- **Business scenario:** your stakeholder, their problem, and why it
-  matters.
-- **What it does:** what your script does with the transaction file.
-- **Findings:** what your real run showed, such as how many lines were
-  skipped and why, and which items are low on stock.
-- **Key decisions:** your class attributes and why, your main assumption,
-  and your search approach with its Big-O.
-- **How to run it:** the exact command.
-- **Reflection:** 2-3 bullets on what you learned and what you'd improve,
-  linking to `analysis/REFLECTION.md`.
 
-Write it for an employer who has never seen this assignment.
+## What It Does
+- Reads each action_input or command ADD, REMOVE, SEARCH to build there fields, and checking each quantity to add or subtract it later. 
+- It validates each line to see what would be consider a good input to the function and cleaning up the extra spaces, while skipping bad lines with a print of reason.
+- It will print the summary of the books in stock with their quantity and showing the running low in stock books.
 
----
+## Findings
+- **I found that at least 19 lines were skipped**:
+  - 2 that were not real items of books
+  - 2 blank lines
+  - 2 where quantities weren't integers
+  - 3 were missing fields and 1 with an extra field
+  - 1 misspelling
+  - 9 where the quantities had no more in stock and were trying to get books or insufficient amount of books trying to be removed
 
-## Setup
+- **There were at least 25 items that were tracked.**
+- **At least 4 items that are low in stock.**
+- **We need to restock the book 'Emma' because they get low quickly**
 
-### 1. Start in a new folder
+## Key Decisions
+- The BookInventory class I created had at least 4 different attributes like action_input(the command), book_title(name of the book), quantity(the amount of books), genre(the kind of genre of books).
+- Created a validation that would need a certain amount of fields for the commands to work and ensuring they don't get mixed with one another while testing them in the function
+- Ensuring that when summarizing the rest of the books it wouldn't need to use the same variable but it's own to define it so it wouldn't get mixed up with another function.
 
-Work in a folder that is **not** inside an existing git repo. Check with:
-
-```bash
-git status
+## How to Run it
+To run the application you would need to type out:
 ```
-
-You want to see `fatal: not a git repository`. If you see a branch name
-instead, `cd` somewhere else first, such as a new `marcy-projects` folder.
-
-### 2. Use the template, not Fork
-
-On this repo's GitHub page, click **"Use this template" → "Create a new
-repository."** Don't click **Fork**: a fork stays linked to Marcy's repo,
-and this project is yours. Name it something like `inventory-tracker` and
-keep it **public**.
-
-### 3. Clone your new repo
-
-From **your** new repo's page (not the template), copy the HTTPS URL from
-the green **Code** button:
-
-```bash
-git clone <the URL you copied>
-cd <your-repo-name>
+python3 analysis/inventory.py
 ```
-
-### 4. Check `.gitignore`
-
-Your repo already has a `.gitignore`. Confirm it has these lines, or create
-the file with them if it's missing:
-
-```
-.DS_Store
-.vscode/
-__pycache__/
-*.pyc
-.venv/
-venv/
-```
-
-- `.DS_Store`: Mac folder files that have nothing to do with your project.
-- `.vscode/`: your personal VS Code settings.
-- `__pycache__/` and `*.pyc`: files Python generates when it runs your
-  code.
-- `.venv/` and `venv/`: a Python virtual environment, if you make one to
-  install pandas for Above & Beyond.
-
-Don't ignore `inventory.json`. It's your script's output, and it's part of
-your project.
-
-### 5. Put your name on the LICENSE
-
-`LICENSE` is the MIT License, which lets others reuse your code with
-credit. Open it and replace `[YOUR NAME]` with your name, then commit:
-
-```bash
-git add LICENSE
-git commit -m "add my name to LICENSE"
-```
-
-## The project
-
-- Pick your stakeholder in `PROJECT_OVERVIEW.md` **and delete the other 3 data
-  files in `data/`**.
-- Open `CHECKLIST_RUBRIC.md`. The MVP checklist at the top is the
-  minimum to pass (it's also in the LMS), then Above & Beyond, then a
-  day-by-day plan, and the rubric at the bottom.
-- Write your code in `starter/inventory.py` and your reflection in
-  `starter/REFLECTION.md`.
-- Run your script from the repo's **top folder**, not from inside
-  `starter/`, or Python won't find `data/`:
-
-  ```bash
-  python3 starter/inventory.py
-  ```
-
-- Commit as you go, not all at the end.
-
-## Before you submit
-
-Your final repo is for employers, not for school. Before your final push:
-
-- **Delete `CHECKLIST_RUBRIC.md` and `PROJECT_OVERVIEW.md`.** They're school-facing and stay in the LMS.
-- **Delete every Instructions (delete before your final push) block and
-  every `_TODO_` in `starter/REFLECTION.md`.** Keep the headings and your
-  answers.
-- **Rename the `starter` folder to `analysis`:**
-
-  ```bash
-  git mv starter analysis
-  ```
-
-  Then run it with `python3 analysis/inventory.py`.
-- Replace this README with your own, using the sections at the top.
+## Reflection
+- I notice that even though I made a good validation there would be some lines or edge cases that could still not be caught or read due the specifics findings I will need to create.
+- I learned on how to best use it and building up different variables with different functions so it wouldn't overlapped one another and building transactions through these.
